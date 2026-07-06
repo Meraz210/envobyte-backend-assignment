@@ -1,26 +1,47 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
+import { Contact } from './entities/contact.entity';
 import { CreateContactDto } from './dto/create-contact.dto';
 import { UpdateContactDto } from './dto/update-contact.dto';
 
 @Injectable()
 export class ContactsService {
-  create(createContactDto: CreateContactDto) {
-    return 'This action adds a new contact';
+  constructor(
+    @InjectRepository(Contact)
+    private readonly contactsRepository: Repository<Contact>,
+  ) {}
+
+  async create(createContactDto: CreateContactDto) {
+    const contact = this.contactsRepository.create(createContactDto);
+    return this.contactsRepository.save(contact);
   }
 
-  findAll() {
-    return `This action returns all contacts`;
+  async findAll() {
+    return this.contactsRepository.find({
+      order: {
+        createdAt: 'DESC',
+      },
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} contact`;
+  async findOne(id: number) {
+    return this.contactsRepository.findOne({
+      where: { id },
+    });
   }
 
-  update(id: number, updateContactDto: UpdateContactDto) {
-    return `This action updates a #${id} contact`;
+  async update(id: number, updateContactDto: UpdateContactDto) {
+    await this.contactsRepository.update(id, updateContactDto);
+    return this.findOne(id);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} contact`;
+  async remove(id: number) {
+    await this.contactsRepository.delete(id);
+
+    return {
+      message: 'Contact deleted successfully',
+    };
   }
 }
