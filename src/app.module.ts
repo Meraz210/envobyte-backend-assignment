@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ContactsModule } from './contacts/contacts.module';
+import { CreateContactsTable1720260000000 } from './migrations/1720260000000-CreateContactsTable';
 
 @Module({
   imports: [
@@ -22,7 +23,9 @@ import { ContactsModule } from './contacts/contacts.module';
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: false,
+        migrations: [CreateContactsTable1720260000000],
+        migrationsRun: true,
       }),
     }),
 

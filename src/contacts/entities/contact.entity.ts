@@ -17,8 +17,8 @@ export class Contact {
   @Column({ unique: true })
   email: string;
 
-  @Column({ length: 20, nullable: true })
-  phone: string;
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  phone: string | null;
 
   @Column({
     name: 'is_favorite',
@@ -32,7 +32,7 @@ export class Contact {
     type: 'text',
     nullable: true,
   })
-  personalNote: string;
+  personalNote: string | null;
 
   @CreateDateColumn({
     name: 'created_at',
